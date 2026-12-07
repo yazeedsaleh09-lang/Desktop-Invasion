@@ -16,7 +16,7 @@ character.setWindowFlag(Qt.WindowType.FramelessWindowHint)
 character.setWindowFlag(Qt.WindowType.WindowStaysOnTopHint)
 character.setAttribute(Qt.WidgetAttribute.WA_TranslucentBackground)
 
-character.move(900, 140)
+character.move(900, 300)
 character.show()
 screen_width = app.primaryScreen().availableGeometry().width()
 character_width = character.width()
@@ -44,7 +44,15 @@ def walk():
     if ((x <= boundar_width) and (x >= 0)) and ((y <= boundar_height) and (y >= 0)):
             character.move(x,y) 
    
-    
+def jump(event):
+    global vertical_speed
+    y = character.y()
+    boundar_height = screen_height - character_height
+    if (boundar_height - y) == 0:
+        vertical_speed = -15
+
+
+character.mousePressEvent = jump
 
    
 
