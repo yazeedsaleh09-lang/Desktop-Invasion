@@ -1,6 +1,7 @@
 from PySide6.QtWidgets import QApplication, QLabel
 from PySide6.QtCore import Qt, QTimer
 from PySide6.QtGui import QPixmap
+from PySide6.QtGui import QPixmap, QTransform
 
 app = QApplication([])
 pixmap = QPixmap("assets/sprites/patrick_idle.png")
@@ -36,8 +37,15 @@ def walk():
     boundar_width = screen_width - character_width
     boundar_height = screen_height - character_height
 
-    if (x > boundar_width or x < 0):
+    flipped_pixmap = pixmap.transformed(QTransform().scale(-1, 1))
+    if x > boundar_width or x < 0:
         speed = -1 * speed
+        
+    if speed >= 0:
+        character.setPixmap(pixmap)
+    else:
+        character.setPixmap(flipped_pixmap)
+
     if y >= boundar_height:
         y = boundar_height
         vertical_speed = 0
