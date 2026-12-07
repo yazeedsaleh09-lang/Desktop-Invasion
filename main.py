@@ -1,20 +1,26 @@
 from PySide6.QtWidgets import QApplication, QLabel
 from PySide6.QtCore import Qt, QTimer
+from PySide6.QtGui import QPixmap
 
 app = QApplication([])
+pixmap = QPixmap("assets/sprites/patrick_idle.png")
+pixmap = pixmap.scaled(
+    100, 100,
+    Qt.AspectRatioMode.KeepAspectRatio
+)
 
-character = QLabel("-_-")
+character = QLabel()
+character.setPixmap(pixmap)
 
 character.setWindowFlag(Qt.WindowType.FramelessWindowHint)
 character.setWindowFlag(Qt.WindowType.WindowStaysOnTopHint)
 character.setAttribute(Qt.WidgetAttribute.WA_TranslucentBackground)
 
-character.setStyleSheet("font-size: 100px;")
 character.move(900, 140)
 character.show()
-screen_width = app.primaryScreen().geometry().width()
+screen_width = app.primaryScreen().availableGeometry().width()
 character_width = character.width()
-screen_height = app.primaryScreen().geometry().height()
+screen_height = app.primaryScreen().availableGeometry().height()
 character_height = character.height()
 speed = 5
 vertical_speed = 0
