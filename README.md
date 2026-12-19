@@ -40,5 +40,13 @@ click sets `vertical_speed` to −15 when he is on the ground.
 ## Built with
 Python and [PySide6](https://doc.qt.io/qtforpython-6/) (Qt for Python) 6.12.
 
+## Future vision
+
+> **Not built yet.** This is where the project is headed, not something it does today.
+
+The long-term idea is an interactive desktop game where real application windows become part of
+the game world. Today's prototype covers only the first piece: one character moving on the
+desktop.
+
 ## License
 The code is under the [MIT License](LICENSE). The character art in `assets/` is not covered by it.
